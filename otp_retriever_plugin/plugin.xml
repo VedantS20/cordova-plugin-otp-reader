@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        id="cordova-plugin-otp-retriever"
+        version="1.0.0">
+    <name>OTP Retriever</name>
+    <description>A Cordova plugin to automatically retrieve OTP from SMS messages using the SMS Retriever API.</description>
+    <license>Apache 2.0</license>
+    <keywords>cordova,otp,sms,retriever</keywords>
+
+    <js-module src="www/otp-retriever.js" name="otpRetriever">
+        <clobbers target="cordova.plugins.otpRetriever" />
+    </js-module>
+
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="OtpRetriever">
+                <param name="android-package" value="com.example.OtpRetriever"/>
+            </feature>
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.INTERNET" />
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest/application">
+            <receiver android:name="com.example.OtpRetriever$SmsReceiver" android:exported="true">
+                <intent-filter>
+                    <action android:name="com.google.android.gms.auth.api.phone.SMS_RETRIEVED"/>
+                </intent-filter>
+            </receiver>
+        </config-file>
+
+        <source-file src="src/android/OtpRetriever.java" target-dir="src/com/example" />
+
+        <framework src="com.google.android.gms:play-services-auth:19.2.0" />
+    </platform>
+</plugin>
