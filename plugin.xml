@@ -29,8 +29,8 @@
                 </intent-filter>
             </receiver>
         </config-file>
-
-        <source-file src="src/android/OtpRetriever.java" target-dir="src/com/example" />
+        
+        <source-file src="src/android/com/example/OtpRetriever.java" target-dir="src/com/example" />
 
         <framework src="com.google.android.gms:play-services-auth:19.2.0" />
     </platform>
